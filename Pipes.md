@@ -16,3 +16,4 @@ In typical use, a process creates a pipe just before it forks one or more child 
 ## Resources
 - https://www.gnu.org/software/libc/manual/html_node/Pipes-and-FIFOs.html
 - https://www.geeksforgeeks.org/c-program-demonstrate-fork-and-pipe/
+- https://stackoverflow.com/questions/2605130/redirecting-exec-output-to-a-buffer-or-file
