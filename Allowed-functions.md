@@ -23,7 +23,7 @@
      Otherwise, if descriptor fildes2 is already in use, it is first deallocated as if a close(2)
      call had been done first.
 
-- processes: fork, execve, exit, pipe,
+- processes: fork, execve, exit, pipe, unlink, wait, waitpid
   - 🔹fork - `pid_t fork(void);`. [fork](https://www.gnu.org/software/libc/manual/html_node/Creating-a-Process.html). The fork function creates a new process. If the operation is successful, there are then both parent and child processes and both see fork return, but with different values: it returns a value of 0 in the child process and returns the child’s process ID in the parent process. The new process (child process) is an exact copy of the calling process (parent process) except for the following:
     - The child process has a unique process ID.
     - The child process has a different parent process ID (i.e., the process ID of the parent process).
@@ -39,4 +39,7 @@
   - 🔹pipe - `int pipe(int fildes[2]);`. The pipe function creates a pipe and puts the file descriptors for the reading and writing ends of the pipe (respectively) into `filedes[0]` and `filedes[1]`. This allows the output of one program to be sent to another program: the source's standard output is set up to be the write end of the pipe; the sink's standard input is set up to be the read end of the pipe.  The pipe itself persists until all of its associated descriptors are closed.
 
 
-unlink, wait, waitpid
+  - 🔹exit -  
+  - 🔹unlink, 
+  - 🔹wait - `pid_t wait(int *stat_loc);`. This is a simplified version of waitpid, and is used to wait until any one child process terminates. The call: `wait(&status)` is exactly equivalent to: `waitpid(-1, &status, 0)`. If wait() returns due to a stopped or terminated child process, the process ID of the child is returned to the calling process.  Otherwise, a value of -1 is returned and errno is set to indicate the error.
+  - 🔹waitpid - `pid_t waitpid(pid_t pid, int *stat_loc, int options);`. 
