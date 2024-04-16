@@ -18,10 +18,19 @@
      and asynchronous I/O options are shared between the references.  If a separate pointer into
      the file is desired, a different object reference to the file must be obtained by issuing an
      additional open(2) call.  The close-on-exec flag on the new file descriptor is unset.
-  - 🔹dup2 - `int dup2(int fildes, int fildes2);`. In dup2(), the value of the new descriptor `fildes2` is specified. If fildes and fildes2 are
-     equal, then dup2() just returns fildes2; no other changes are made to the existing descriptor.
+  - 🔹dup2 - `int dup2(int fildes, int fildes2);`. In dup2(), the value of the new descriptor `fildes2` is specified.
+     If fildes and fildes2 are equal, then dup2() just returns fildes2; no other changes are made to the existing descriptor.
      Otherwise, if descriptor fildes2 is already in use, it is first deallocated as if a close(2)
      call had been done first.
+    ```c
+    /* sending the output to another file */
+    int fd = open(file, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
+    dup2(fd, 1);   // make stdout go to file
+    dup2(fd, 2);   // make stderr go to file - you may choose to not do this
+                   // or perhaps send stderr to another file
+    close(fd);
+    exec(...);
+    ```
 
 - processes: fork, execve, exit, pipe, unlink, wait, waitpid
   - 🔹fork - `pid_t fork(void);`. [fork](https://www.gnu.org/software/libc/manual/html_node/Creating-a-Process.html). The fork function creates a new process. If the operation is successful, there are then both parent and child processes and both see fork return, but with different values: it returns a value of 0 in the child process and returns the child’s process ID in the parent process. The new process (child process) is an exact copy of the calling process (parent process) except for the following:
