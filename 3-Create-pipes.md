@@ -1,4 +1,8 @@
-# Pipes
+- `command1 | command2`
+- In the shell, you can [pipe](https://en.wikipedia.org/wiki/Pipeline_%28Unix%29) the output of one program into the input of another program.
+- Useful for incredibly powerful automation tasks.
+- The pipe operator `|` takes the stdout of the program on the left and "pipes" it into the stdin of the program on the right.
+	- most shell commands, can optionally read from stdin instead of a filepath.
 
 A pipe is a mechanism for interprocess communication; data written to the pipe by one process can be read by another process. 
 - The data is handled in a first-in, first-out (FIFO) order. 
