@@ -1,7 +1,9 @@
 Welcome to the 42-pipex wiki!
-This is a 42 school project. And in this wiki I've gathered all the information I saw useful for the project.
 
-# Pipex
+> Pipex is a 42 school project. 
+>
+> In this wiki I've gathered all the information I saw useful for the project.
+
 
 Pipes are for communicate processes.
 Let's learn about processes and pipes.
