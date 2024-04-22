@@ -31,6 +31,7 @@
     close(fd);
     exec(...);
     ```
+  - 🔹unlink, `int unlink(const char *path);` It removes the link named by path from its directory and decrements the link count of the file which was referenced by the link.  If that decrement reduces the link count of the file to zero, and no process has the file open, then all resources associated with the file are reclaimed.  If one or more process have the file open when the last link is removed, the link is removed, but the removal of the file is delayed until all references to it have been closed.
 
 - processes: fork, execve, exit, pipe, unlink, wait, waitpid
   - 🔹fork - `pid_t fork(void);`. [fork](https://www.gnu.org/software/libc/manual/html_node/Creating-a-Process.html). The fork function creates a new process. If the operation is successful, there are then both parent and child processes and both see fork return, but with different values: it returns a value of 0 in the child process and returns the child’s process ID in the parent process. The new process (child process) is an exact copy of the calling process (parent process) except for the following:
@@ -52,6 +53,5 @@
     2.   Flush all open output streams.
     3.   Close all open streams.
     4.   Unlink all files created with the tmpfile(3) function.
-  - 🔹unlink, `int unlink(const char *path);` It removes the link named by path from its directory and decrements the link count of the file which was referenced by the link.  If that decrement reduces the link count of the file to zero, and no process has the file open, then all resources associated with the file are reclaimed.  If one or more process have the file open when the last link is removed, the link is removed, but the removal of the file is delayed until all references to it have been closed.
   - 🔹wait - `pid_t wait(int *stat_loc);`. This is a simplified version of waitpid, and is used to wait until any one child process terminates. The call: `wait(&status)` is exactly equivalent to: `waitpid(-1, &status, 0)`. If wait() returns due to a stopped or terminated child process, the process ID of the child is returned to the calling process.  Otherwise, a value of -1 is returned and errno is set to indicate the error.
   - 🔹waitpid - `pid_t waitpid(pid_t pid, int *stat_loc, int options);`. 
