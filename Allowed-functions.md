@@ -47,8 +47,11 @@
     - As the execve() function overlays the current process image  with a new process image, the successful call has no process to return to.
   - 🔹pipe - `int pipe(int fildes[2]);`. The pipe function creates a pipe and puts the file descriptors for the reading and writing ends of the pipe (respectively) into `filedes[0]` and `filedes[1]`. This allows the output of one program to be sent to another program: the source's standard output is set up to be the write end of the pipe; the sink's standard input is set up to be the read end of the pipe.  The pipe itself persists until all of its associated descriptors are closed.
 
-
-  - 🔹exit -  
-  - 🔹unlink, 
+  - 🔹exit - `void exit(int status);` It terminate a process. It makes the low-order eight bits of the status argument available to a parent process which has called a wait(2)-family function. Before termination, it performs the following functions in the order listed:
+    1.   Call the functions registered with the atexit(3) function, in the reverse order of their registration.(FILO)
+    2.   Flush all open output streams.
+    3.   Close all open streams.
+    4.   Unlink all files created with the tmpfile(3) function.
+  - 🔹unlink, `int unlink(const char *path);` It removes the link named by path from its directory and decrements the link count of the file which was referenced by the link.  If that decrement reduces the link count of the file to zero, and no process has the file open, then all resources associated with the file are reclaimed.  If one or more process have the file open when the last link is removed, the link is removed, but the removal of the file is delayed until all references to it have been closed.
   - 🔹wait - `pid_t wait(int *stat_loc);`. This is a simplified version of waitpid, and is used to wait until any one child process terminates. The call: `wait(&status)` is exactly equivalent to: `waitpid(-1, &status, 0)`. If wait() returns due to a stopped or terminated child process, the process ID of the child is returned to the calling process.  Otherwise, a value of -1 is returned and errno is set to indicate the error.
   - 🔹waitpid - `pid_t waitpid(pid_t pid, int *stat_loc, int options);`. 
