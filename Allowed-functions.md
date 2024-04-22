@@ -9,7 +9,7 @@
 - Memory allocation: malloc, free
 - Error handling: perror, strerror
 
-- file handling: access, dup, dup2,
+- file handling: access, dup, dup2, unlink
   - 🔹access - `int access(const char *path, int mode);`. It checks the accessibility of the file named by the `path` argument for the access permissions indicated by the `mode` argument.  The value of mode is either the bitwise-inclusive OR of the access permissions to be checked (R_OK for read permission, W_OK for write permission, and X_OK for execute/search permission), or the existence test (F_OK).
   - 🔹dup - `int dup(int fildes);`. It duplicates an existing object descriptor and returns its value to the calling process
      (fildes2 = dup(fildes)). The object referenced by the descriptor does not distinguish between fildes and fildes2 in any
@@ -33,7 +33,7 @@
     ```
   - 🔹unlink, `int unlink(const char *path);` It removes the link named by path from its directory and decrements the link count of the file which was referenced by the link.  If that decrement reduces the link count of the file to zero, and no process has the file open, then all resources associated with the file are reclaimed.  If one or more process have the file open when the last link is removed, the link is removed, but the removal of the file is delayed until all references to it have been closed.
 
-- processes: fork, execve, exit, pipe, unlink, wait, waitpid
+- processes: fork, execve, exit, pipe, wait, waitpid
   - 🔹fork - `pid_t fork(void);`. [fork](https://www.gnu.org/software/libc/manual/html_node/Creating-a-Process.html). The fork function creates a new process. If the operation is successful, there are then both parent and child processes and both see fork return, but with different values: it returns a value of 0 in the child process and returns the child’s process ID in the parent process. The new process (child process) is an exact copy of the calling process (parent process) except for the following:
     - The child process has a unique process ID.
     - The child process has a different parent process ID (i.e., the process ID of the parent process).
