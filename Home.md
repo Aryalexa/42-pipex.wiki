@@ -13,3 +13,10 @@ Let's learn about processes and pipes.
 - Create pipes
 - Execute commands
 - Redirect standard input and output
+
+## Resources
+- Youtube playlist [Unix Processes in C](https://www.youtube.com/playlist?list=PLfqABt5AS4FkW5mOn2Tn9ZZLLDwA3kZUY)]
+- https://www.gnu.org/software/libc/manual/html_node/Pipes-and-FIFOs.html
+- https://www.gnu.org/software/libc/manual/html_node/Processes.html
+- https://www.geeksforgeeks.org/c-program-demonstrate-fork-and-pipe/
+- https://stackoverflow.com/questions/2605130/redirecting-exec-output-to-a-buffer-or-file
