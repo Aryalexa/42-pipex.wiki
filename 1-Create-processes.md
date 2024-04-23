@@ -20,10 +20,3 @@ else
 printf("bye from both sides\n");
 ```
 
-
-
-
-
-
-## Resources
-- https://www.gnu.org/software/libc/manual/html_node/Process-Creation-Concepts.html
