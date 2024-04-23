@@ -1,5 +1,6 @@
 After forking a child process, both the parent and child processes continue to execute normally. If you want your program to wait for a child process to finish executing before continuing, you must do this explicitly after the fork operation, by calling `wait` or `waitpid`.
 ```c
+// count from 1 to 10, first the child and then the parent, without the wait the numbers would be intertwined 
 int pid = fork();
 int n;
 if (pid == 0)
