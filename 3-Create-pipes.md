@@ -1,7 +1,7 @@
 We create a pipe with the `pipe` function and it returns 2 file descriptors. It is like an internal nameless file, and the file descriptors are for reading from and writing to the pipe.
 - fd[0] is the input/read end of the pipe
 - fd[1] is the output/write end
-```
+```c
 int fd[2];
 if (pipe(fd) == -1) {
   print("error opening pipe");
@@ -45,3 +45,4 @@ else { // parent reads from pipe
 
 - Pipes do not allow file positioning. Both reading and writing operations happen sequentially; reading from the beginning of the file and writing at the end.
 
+- The pipe has a built in "wait function": if we want to write to the pipe and the pipe isn't empty the OS waits for the pipe to be read out. It goes the same way for the read end, if we want to read from the pipe and the pipe doesn't have any data in it, it waits for the data to get there and then reads it.
