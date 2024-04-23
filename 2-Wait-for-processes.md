@@ -1,1 +1,1 @@
-wait
+After forking a child process, both the parent and child processes continue to execute normally. If you want your program to wait for a child process to finish executing before continuing, you must do this explicitly after the fork operation, by calling `wait` or `waitpid` (see [Process Completion](https://www.gnu.org/software/libc/manual/html_node/Process-Completion.html)). These functions give you limited information about why the child terminated—for example, its exit status code.
