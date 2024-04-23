@@ -1,3 +1,17 @@
+We create a pipe with `pipe` function and it returns 2 file descriptors. It is like an internal nameless file, and the file descriptors are for reading from and writing to the pipe.
+- fd[0] is the input/read end of the pipe
+- fd[1] is the output/write end
+```
+int fd[2];
+if (pipe(fd) == -1) {
+  print("error opening pipe");
+  exit();
+}
+```
+Pipes are used to communicate processes with each other. In typical use, a process creates a pipe just before it forks one or more child processes. The pipe is then used for communication either between the parent or child processes, or between two sibling processes.
+
+What we do is create a pipe and then fork a child process. There will be a copy of the pipe in both processes.
+
 - `command1 | command2`
 - In the shell, you can [pipe](https://en.wikipedia.org/wiki/Pipeline_%28Unix%29) the output of one program into the input of another program.
 - Useful for incredibly powerful automation tasks.
@@ -15,7 +29,7 @@ Pipes do not allow file positioning. Both reading and writing operations happen 
 ### Creating a pipe
 The primitive for creating a pipe is the `pipe` function. This creates both the reading and writing ends of the pipe. 
 
-In typical use, a process creates a pipe just before it forks one or more child processes. The pipe is then used for communication either between the parent or child processes, or between two sibling processes.
+
 
 ## Resources
 - https://www.gnu.org/software/libc/manual/html_node/Pipes-and-FIFOs.html
