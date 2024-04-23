@@ -8,12 +8,12 @@ else {
   n = 6;
   wait(NULL);
 }
-printfrom(n, n+5); // 1 2 3 4 5 6 7 8 9 10
-if (n!=0)
+printfromto(n, n+5); // child:1 2 3 4 5, parent:6 7 8 9 10
+if (n != 0)
   printf("\n");
 ```
 - `wait` waits for any child process
-- `waitpid` waits a specific child process
+- `waitpid` waits for a specific child process
 
 Both returns the pid of the child process that we waited for.
 See [Process Completion](https://www.gnu.org/software/libc/manual/html_node/Process-Completion.html).
