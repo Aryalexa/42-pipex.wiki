@@ -5,6 +5,11 @@ The program that the process is executing is called its *process image*. Startin
 A successful `exec` call does not return. If it returns, something went wrong and it returns a -1.
 
 There's a family of `exec` functions:
+- v/l - for the format the parameters are given
+  - v - vector format
+  - l - list format
+- p - path
+- e - env
 
 ## `exec`
 ## `exec`
