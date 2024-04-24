@@ -46,3 +46,5 @@ else { // parent reads from pipe
 - Pipes do not allow file positioning. Both reading and writing operations happen sequentially; reading from the beginning of the file and writing at the end.
 
 - The pipe has a built in "wait function": if we want to write to the pipe and the pipe isn't empty the OS waits for the pipe to be read out. It goes the same way for the read end, if we want to read from the pipe and the pipe doesn't have any data in it, it waits for the data to get there and then reads it.
+
+- Normally, one process reads and the other reads from the pipe. If you want a two way communication between processes you need at least 2 pipes. (If you only use one it could not always work: the two reading functions will try to read from the same pipe, we cannot know which read will got first and if there is no content, the second read will keep waiting.)
