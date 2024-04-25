@@ -22,7 +22,7 @@ int fdin = open(infile, ...)
 dup2(fdin, 0); // set read from fdin by default
 
 // execute the first command: cmds[0]
-// create a pipe so the output of the command is redirected to the pipe.
+// create a pipe so the output of the command is redirected to the pipe, and the parent can have access to it
 // the execute should be done in a child process
 // the parent should set the read from the pipe by default, so the next execution read from it.
 int pfd[2];
