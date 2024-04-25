@@ -5,7 +5,7 @@ Welcome to the 42-pipex wiki!
 > In this wiki I've gathered all the information I saw useful for the project.
 
 
-Pipes are for communicate processes.
+Pipes are for communication among processes.
 Let's learn about processes and pipes.
 
 - Create processes
