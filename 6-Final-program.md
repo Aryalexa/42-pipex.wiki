@@ -27,7 +27,7 @@ my_pipex(cmds[0], env);
 // while there are more commands, execute the command i: cmds[i], except the last one
 ...
 
-// for the last execution we want to link 1 to the output file before
+// for the last execution we want to link 1 to the output file before.
 // this execution reads from the last pipe and writes to the output file.
 int fdout = open(outfile, ...) // create it if it does not exist already
 dup2(fdout, 1);
