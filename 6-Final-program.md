@@ -24,16 +24,17 @@ dup2(fdin, 0); // set read from fdin by default
 // execute the first command: cmds[0]
 my_pipex(cmds[0], env);
 
-// while there are more commands, execute the command i: cmds[i]
+// while there are more commands, execute the command i: cmds[i], except the last one
 ...
 
-// the last execution was done with 1 linked to the last pipe
-// let's link 1 to the output file
+// for the last execution we want to link 1 to the output file before
+// this execution reads from the last pipe and writes to the output file.
 int fdout = open(outfile, ...) // create it if it does not exist already
 dup2(fdout, 1);
+my_exec(cmds[i], env);
 ```
 
-`my_pipex(cmd, env)` executes a program using a pipe
+`my_pipex(cmd, env)` executes a program using a pipe. The command will read from an already set up input, writes in a new pipe, and sets the stdin_filno (0) as the reading part of the pipe for the next command to use.
 ```c
 // the execute should be done in a child process
 // we need to create a pipe so the output of the command is redirected to the pipe, 
