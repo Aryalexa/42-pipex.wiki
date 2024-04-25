@@ -1,5 +1,7 @@
 Having several processes run the same program is only occasionally useful (when using only fork). But the child can execute another program using one of the `exec` functions; see [Executing a File](https://www.gnu.org/software/libc/manual/html_node/Executing-a-File.html). 
 
+An `exec` function executes programs/executables and can receive arguments for the program. It does not execute commands like a terminal would (`ls | wc` would not work).
+
 The program that the process is executing is called its *process image*. Starting execution of a new program causes the process to forget all about its previous process image; when the new program exits, the process exits too, instead of returning to the previous process image.
 A successful `exec` call does not return. If it returns, something went wrong and it returns a -1.
 
