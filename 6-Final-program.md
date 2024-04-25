@@ -17,7 +17,7 @@ char *infile = get_infile(argc, argv);
 char *outfile = get_outfile(argc, argv);
 char *cmds = get_commands(argc, argv);
 
-// open the input file - check possible errors (file does not exits, no read permission, ...)
+// open the input file - handle possible errors (existence, permissions, ...)
 int fdin = open(infile, ...)
 dup2(fdin, 0); // set read from fdin by default
 
@@ -27,7 +27,7 @@ my_pipex(cmds[0], env);
 // while there are more commands, execute the command i: cmds[i], except the last one
 ...
 
-// for the last execution we want to link 1 to the output file before.
+// for the last execution we want to link 1 to the output file before the execution.
 // this execution reads from the last pipe and writes to the output file.
 int fdout = open(outfile, ...) // create it if it does not exist already
 dup2(fdout, 1);
