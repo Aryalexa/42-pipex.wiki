@@ -35,9 +35,10 @@ dup2(fdout, 1);
 
 `my_pipex(cmd, env)` executes a program using a pipe
 ```c
-// create a pipe so the output of the command is redirected to the pipe, and the parent can have access to it
 // the execute should be done in a child process
-// the parent should set the read from the pipe by default, so the next execution read from it.
+// we need to create a pipe so the output of the command is redirected to the pipe, 
+// and the parent can have access to it
+// the parent should set the read from the pipe by default, so the next execution reads from it.
 int pfd[2];
 if (pipe(pfd) == -1) // pipe error
   exit();
