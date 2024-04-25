@@ -41,7 +41,7 @@ There's a family of `exec` functions where
 
 ## `execl`
 `int execl(const char *path, const char *arg0, ..., NULL);`
-- It needs the entire path of the command (on shell use `where ping` or `which ping` to print the path)
+- It needs the entire path of the command (on shell use `where <cmd>` or `which <cmd>` to print the path)
 - It needs the arguments for the command as a list, arg0 is the name of the program and the list is null terminated.
 ```c
 // we want: ping -c 3 google.com
