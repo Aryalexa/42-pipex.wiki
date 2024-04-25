@@ -14,6 +14,8 @@ Let's learn about processes and pipes.
 - Execute programs inside my program
 - Redirect standard input and output
 
+After this, we will be able to implement a C program that simulates a shell pipe, as the project asks. 
+
 ## Resources
 - Youtube playlist [Unix Processes in C](https://www.youtube.com/playlist?list=PLfqABt5AS4FkW5mOn2Tn9ZZLLDwA3kZUY) by CodeVault
 - https://www.gnu.org/software/libc/manual/html_node/Pipes-and-FIFOs.html
