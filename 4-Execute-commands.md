@@ -37,7 +37,7 @@ When any of these `exec` functions fail, the `errno` is assigned an error value 
 There's a family of `exec` functions where
 - `v`/`l` - stands for the format the arguments are given: vector or list
 - `p` - stands for **path**
-- `e` - stands for **envp**
+- `e` - stands for **environment**
 
 ## `execl`
 `int execl(const char *path, const char *arg0, ..., NULL);`
