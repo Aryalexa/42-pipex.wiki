@@ -1,14 +1,17 @@
+- Memory allocation: malloc, free
+- Error handling: perror, strerror
+  - 🔹perror - `void perror(const char *s);`. It finds the error message corresponding to the current value of the global variable errno and writes it, followed by a newline, to the standard error file descriptor.  If the argument `s` is non-NULL and does not point to the null character, this string is prepended to the message string and separated from it by a colon and space (“: ”); otherwise, only the error message string is printed.
+  - 🔹strerror - `char *strerror(int errnum);`. It accepts an error number argument `errnum` and returns a pointer to the corresponding message string.
+
 - file control: open, close, 
-  - 🔹open - `int open(const char *path, int oflag, ...);`
-  - 🔹close - `int close(int fildes);`
-  - flags: 
+  - 🔹open - `int open(const char *path, int oflag, ...);`. The file name specified by `path` is opened for reading and/or writing, as specified by the argument `oflag`; the file descriptor is returned to the calling process. The `oflag` argument may indicate that the file is to be created if it does not exist (by specifying the O_CREAT flag).  In this case, the function requires an additional argument `mode_t mode` (see `chmod`).
+  - open flags: 
     - O_RDONLY        open for reading only
     - O_WRONLY        open for writing only
     - O_RDWR          open for reading and writing
-- I/O: read, write, ft_printf (or libft equivalent)
-- Memory allocation: malloc, free
-- Error handling: perror, strerror
-
+    - O_CREAT         create file if it does not exist
+  - 🔹close - `int close(int fildes);`
+- file I/O: read, write, ft_printf (or libft equivalent)
 - file handling: access, dup, dup2, unlink
   - 🔹access - `int access(const char *path, int mode);`. It checks the accessibility of the file named by the `path` argument for the access permissions indicated by the `mode` argument.  The value of mode is either the bitwise-inclusive OR of the access permissions to be checked (R_OK for read permission, W_OK for write permission, and X_OK for execute/search permission), or the existence test (F_OK).
   - 🔹dup - `int dup(int fildes);`. It duplicates an existing object descriptor and returns its value to the calling process
@@ -31,7 +34,7 @@
     close(fd);
     exec(...);
     ```
-  - 🔹unlink, `int unlink(const char *path);` It removes the link named by path from its directory and decrements the link count of the file which was referenced by the link.  If that decrement reduces the link count of the file to zero, and no process has the file open, then all resources associated with the file are reclaimed.  If one or more process have the file open when the last link is removed, the link is removed, but the removal of the file is delayed until all references to it have been closed.
+  - 🔹unlink - `int unlink(const char *path);` It removes the link named by path from its directory and decrements the link count of the file which was referenced by the link.  If that decrement reduces the link count of the file to zero, and no process has the file open, then all resources associated with the file are reclaimed.  If one or more process have the file open when the last link is removed, the link is removed, but the removal of the file is delayed until all references to it have been closed.
 
 - processes: fork, execve, exit, pipe, wait, waitpid
   - 🔹fork - `pid_t fork(void);`. [fork](https://www.gnu.org/software/libc/manual/html_node/Creating-a-Process.html). The fork function creates a new process. If the operation is successful, there are then both parent and child processes and both see fork return, but with different values: it returns a value of 0 in the child process and returns the child’s process ID in the parent process. The new process (child process) is an exact copy of the calling process (parent process) except for the following:
