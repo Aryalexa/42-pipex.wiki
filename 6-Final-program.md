@@ -1,0 +1,65 @@
+Now that we know how processes work, how to create pipes, and to redirect inputs and outputs... We can create a program that replicates the behavior of doing `> infile cmd1 | cmd2 > outfile` in bash. Or even `> infile cmd1 | ... | cmdn > outfile`.
+
+Our program `pipex` will receive al least 4 arguments where the first one will be the infile from it will read, and the last one will be the outfile that will contain the final outputs.
+
+```shell
+./pipex infile cmd1 cmd2 cmd3 outfile
+```
+
+This is what our program will do step by step:
+
+```c
+// check arguments received
+check_args(argc, argv);
+
+// fetch the files and the commands
+char *infile = get_infile(argc, argv);
+char *outfile = get_outfile(argc, argv);
+char *cmds = get_commands(argc, argv);
+
+// open the input file - check possible errors (file does not exits, no read permission, ...)
+int fdin = open(infile, ...)
+dup2(fdin, 0); // set read from fdin by default
+
+// execute the first command: cmds[0]
+// create a pipe so the output of the command is redirected to the pipe.
+// the execute should be done in a child process
+// the parent should set the read from the pipe bye default, so the next execution read from it.
+int pfd[2];
+if (pipe(pfd) == -1) // pipe error
+  exit();
+int pid = fork();
+if (pid == -1) // fork error
+  exit();
+if (pid == 0) {
+  close(pfd[0]); // close reading end from pipe
+  dup2(pfd[1], 1); // write on pipe
+  close(pfd[1]);
+  my_exec(cmds[0], env);
+} else {
+  dup2(pfd[0], 0); // set read from pipe by default
+  close(pfd[0]);
+  close(pfd[1]);
+  wait(NULL); // wait for child to terminate, so it is finished before more commands
+}
+
+// while there are more commands, execute the command i: cmds[i]
+...
+
+// the last execution was done with 1 linked to the last pipe
+// let's link 1 to the output file
+int fdout = open(outfile, ...) // create it if it does not exist already
+dup2(fdout, 1);
+
+```
+
+`my_exec` should use `execve` so we need to do some prepping
+```c
+char **cmd_args = split(cmd, " "); // split the command into the name and arguments
+char *cmd_path = get_path(cmd_args[0], env); // using the env received from main. 
+// get_path uses the "PATH=path1:path2:..." variable in env. 
+// It searches the path where the command is (path1/cmd? path2/cmd? ...) and returns it.
+cmd_args[0] = cmd_path; // save the path as the first argument instead of only the name
+execve(cmd_path, cmd_args, env);
+perror(); // exec error
+```
