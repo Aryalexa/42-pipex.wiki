@@ -32,7 +32,7 @@ if (WIFEXITED(status)) {
 }
 ```
 
-When these functions fail, the `errno` is assigned an error value automatically, and using `perror` will print the corresponding error message.
+When any of these `exec` functions fail, the `errno` is assigned an error value automatically, and using `perror` will print the corresponding error message.
 
 There's a family of `exec` functions where
 - `v`/`l` - stands for the format the arguments are given: vector or list
