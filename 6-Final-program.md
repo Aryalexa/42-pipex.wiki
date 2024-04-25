@@ -48,13 +48,13 @@ if (pid == -1) // fork error
   exit();
 if (pid == 0) {
   close(pfd[0]); // close reading end from pipe
-  dup2(pfd[1], 1); // write on pipe
+  dup2(pfd[1], 1); // set write on pipe
   close(pfd[1]);
   my_exec(cmd, env);
 } else {
-  dup2(pfd[0], 0); // set read from pipe by default
-  close(pfd[0]);
   close(pfd[1]);
+  dup2(pfd[0], 0); // set read from pipe
+  close(pfd[0]);
   wait(NULL); // wait for child to terminate, so it is finished before more commands
 }
 ``` 
