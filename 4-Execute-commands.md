@@ -70,7 +70,7 @@ execvp("ping", argv);
 > The `main` function actually receives an environment too `int main(int argc, char *argv[], char *envp[])`
 ```c
 char *argv[] = {"/sbin/ping", "-c", "3", "google.com", NULL}
-char *env[] = {"TEST=env var", NULL};
+char *env[] = {"TEST=env var", NULL}; // create your own env, or use/modify the one from main.
 execve("/sbin/ping", argv, env);
 ```
 
