@@ -11,7 +11,7 @@ Let's learn about processes and pipes.
 - Create processes
 - Wait for processes
 - Create pipes
-- Execute commands
+- Execute programs inside my program
 - Redirect standard input and output
 
 ## Resources
