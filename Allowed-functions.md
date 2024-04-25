@@ -53,7 +53,7 @@
 
   - 🔹exit - `void exit(int status);` It terminate a process. It makes the low-order eight bits of the status argument available to a parent process which has called a wait(2)-family function. Before termination, it performs the following functions in the order listed:
     1.   Call the functions registered with the atexit(3) function, in the reverse order of their registration.(FILO)
-    2.   Flush all open output streams.
+    2.   Flush all open output streams. (ensuring that any pending data in output streams is written out before the program terminates)
     3.   Close all open streams.
     4.   Unlink all files created with the tmpfile(3) function.
   - 🔹wait - `pid_t wait(int *stat_loc);`. This is a simplified version of waitpid, and is used to wait until any one child process terminates. The call: `wait(&status)` is exactly equivalent to: `waitpid(-1, &status, 0)`. If wait() returns due to a stopped or terminated child process, the process ID of the child is returned to the calling process.  Otherwise, a value of -1 is returned and errno is set to indicate the error.
