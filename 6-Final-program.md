@@ -69,4 +69,4 @@ execve(cmd_path, cmd_args, env);
 perror(); // exec error
 ```
 
-All this is just a way to understand what is happening and there is room for code optimization. :)
+All this is just a way to understand what is happening and there is room for code optimization and error handling, of course. :)
