@@ -22,6 +22,19 @@ int fdin = open(infile, ...)
 dup2(fdin, 0); // set read from fdin by default
 
 // execute the first command: cmds[0]
+my_pipex(cmds[0], env);
+
+// while there are more commands, execute the command i: cmds[i]
+...
+
+// the last execution was done with 1 linked to the last pipe
+// let's link 1 to the output file
+int fdout = open(outfile, ...) // create it if it does not exist already
+dup2(fdout, 1);
+```
+
+`my_pipex(cmd, env)` executes a program using a pipe
+```c
 // create a pipe so the output of the command is redirected to the pipe, and the parent can have access to it
 // the execute should be done in a child process
 // the parent should set the read from the pipe by default, so the next execution read from it.
@@ -35,23 +48,14 @@ if (pid == 0) {
   close(pfd[0]); // close reading end from pipe
   dup2(pfd[1], 1); // write on pipe
   close(pfd[1]);
-  my_exec(cmds[0], env);
+  my_exec(cmd, env);
 } else {
   dup2(pfd[0], 0); // set read from pipe by default
   close(pfd[0]);
   close(pfd[1]);
   wait(NULL); // wait for child to terminate, so it is finished before more commands
 }
-
-// while there are more commands, execute the command i: cmds[i]
-...
-
-// the last execution was done with 1 linked to the last pipe
-// let's link 1 to the output file
-int fdout = open(outfile, ...) // create it if it does not exist already
-dup2(fdout, 1);
-
-```
+``` 
 
 `my_exec` should use `execve` so we need to do some prepping
 ```c
@@ -63,3 +67,5 @@ cmd_args[0] = cmd_path; // save the path as the first argument instead of only t
 execve(cmd_path, cmd_args, env);
 perror(); // exec error
 ```
+
+All this is just a way to understand what is happening and there is room for code optimization. :)
