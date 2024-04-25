@@ -66,7 +66,7 @@ execvp("ping", argv);
 `int execve(const char *path, char *const argv[], char *const envp[]);`
 - It needs the path of the programs.
 - It expects the arguments as an array or vector.
-- The `e` means environment, a set of variables that we can pass to the functions. So the function can access this variables during their execution.
+- The `e` means environment, a set of variables that we can pass to the functions. So the function can access this variables during its execution.
 > The `main` function actually receives an environment too `int main(int argc, char *argv[], char *envp[])`
 ```c
 char *argv[] = {"/sbin/ping", "-c", "3", "google.com", NULL}
