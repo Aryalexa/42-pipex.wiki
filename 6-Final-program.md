@@ -15,7 +15,7 @@ check_args(argc, argv);
 // fetch the files and the commands
 char *infile = get_infile(argc, argv);
 char *outfile = get_outfile(argc, argv);
-char *cmds = get_commands(argc, argv);
+char **cmds = get_commands(argc, argv);
 
 // open the input file - handle possible errors (existence, permissions, ...)
 int fdin = open(infile, ...)
